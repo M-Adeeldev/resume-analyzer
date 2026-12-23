@@ -1,0 +1,127 @@
+/* Global reset aur clean typography */
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Deep dark background aur soft text */
+body {
+  margin: 0;
+  padding: 36px 16px;
+  background: radial-gradient(circle at top, #172033 0%, #0b0f17 65%);
+  color: #e5e7eb;
+  min-height: 100vh;
+}
+
+/* Main dark card container */
+.container {
+  max-width: 740px;
+  margin: 0 auto;
+  background: #111827;
+  padding: 30px;
+  border-radius: 14px;
+  border: 1px solid #1f2937;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  color: #f9fafb;
+}
+
+p {
+  margin: 0;
+  color: #9ca3af;
+  line-height: 1.5;
+}
+
+/* Form layout */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 14px;
+  color: #d1d5db;
+}
+
+/* Inputs & textarea in dark mode */
+input[type="file"],
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  background: #0b111d;
+  color: #f3f4f6;
+  font-size: 14px;
+  outline: none;
+}
+
+input[type="file"]:focus,
+textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+/* Primary action button */
+button {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+button:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Error alert */
+.error {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+
+/* Result panel */
+.result {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #0b111d;
+  border: 1px solid #1f2937;
+}
+
+.result h2 {
+  margin: 0 0 12px;
+  color: #34d399;
+  font-size: 22px;
+}
+
+.result h3 {
+  margin: 14px 0 6px;
+  font-size: 14px;
+  color: #93c5fd;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.result p {
+  color: #e5e7eb;
+  word-break: break-word;
+}

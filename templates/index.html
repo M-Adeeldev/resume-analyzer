@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Mobile aur tablet screens par layout fit rakhne ke liye -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Analyzer & Job Matcher</title>
+  <!-- Flask ke static folder se style.css load karta hai -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <!-- Main wrapper jo page ke content ko center mein rakhta hai -->
+  <div class="container">
+    <h1>Resume Analyzer & Job Matcher</h1>
+    <p>Upload your PDF resume and paste a job description to see keyword match.</p>
+
+    <!-- POST request bhejta hai; enctype file upload (PDF) ke liye zaroori hai -->
+    <form method="POST" enctype="multipart/form-data">
+      <label>Resume (PDF)</label>
+      <!-- Sirf .pdf file allow karta hai; name="resume" Flask mein read hota hai -->
+      <input type="file" name="resume" accept=".pdf" required />
+
+      <label>Job Description</label>
+      <!-- Job description paste karne ka box; name="jd" Flask mein read hota hai -->
+      <textarea name="jd" rows="8" placeholder="Paste job description here..." required></textarea>
+
+      <!-- Submit karne par Flask ka POST route chalega -->
+      <button type="submit">Analyze</button>
+    </form>
+
+    <!-- Agar validation ya file mein error aaye to yahan show hoga -->
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <!-- Analysis complete hone ke baad score aur keywords show karta hai -->
+    {% if result %}
+      <div class="result">
+        <h2>Match Score: {{ result.score }}%</h2>
+
+        <h3>Matched Keywords</h3>
+        <p>{{ result.matched | join(", ") if result.matched else "None" }}</p>
+
+        <h3>Missing Keywords</h3>
+        <p>{{ result.missing | join(", ") if result.missing else "None" }}</p>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
